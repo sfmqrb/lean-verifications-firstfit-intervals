@@ -1,0 +1,795 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Shared.lean
+Checking Run.lean
+Checking Geometry.lean
+Checking Row.lean
+Checking Greedy.lean
+Checking Columns.lean
+Checking Barrier.lean
+Checking Closure.lean
+Checking Realization.lean
+Checking Offline.lean
+Checking Process.lean
+Checking Trajectory.lean
+Checking Main.lean
+Checking GraphCheck.lean
+Checking Example.lean
+Checking HalfCredits.lean
+Checking DistanceWeights.lean
+Checking Asymmetric.lean
+Checking RangeWeight.lean
+Checking ExactSum.lean
+Checking FiniteRange.lean
+Checking RangeBridge.lean
+Checking PaperTests.lean
+Checking PaperTent.lean
+Checking PaperTriangle.lean
+Checking PaperTilt.lean
+Checking PaperParameter.lean
+Checking PaperGeometric.lean
+Checking Direct.lean
+Checking Bridge.lean
+Checking Uniform.lean
+Checking SignTests.lean
+Checking WeightCheck.lean
+Checking GraphAttacks.lean
+Checking FirstFit.lean
+Checking Recurrence.lean
+Checking WordLift.lean
+'FirstFit.Spot.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.lift_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.lift_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.word_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.word_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WordRun.lean
+'FirstFit.Spot.wordRun_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.wordRun_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.lift_wordRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.run_trajectory_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.unused_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NamedGraph.lean
+'FirstFit.Spot.graph_of_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.graph_and_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.named_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.named_firstFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Endpoints.lean
+'FirstFit.Spot.costZ_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.paper_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.middle_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.earlier_count' depends on axioms: [propext, Quot.sound]
+Checking GraphTests.lean
+'RefGraphs.title_claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefGraphs.graph_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefGraphs.depth_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefGraphs.height_zero_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefGraphs.cost_inward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefGraphs.order_dependence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefGraphs.rank_to_permutation' depends on axioms: [propext, Quot.sound]
+'RefGraphs.permutation_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RefGraphs.empty_title_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking LocalChecks.lean
+'FirstFit.Spot.all_final_maximizers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.live_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.missing_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.missing_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.one_height_arbitrary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.actual_tall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Spot.star_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Wall.trajectory_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Wall.trajectory_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.firstFit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.performance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Wall.trajectory_bound : ∀ {V α : Type} [inst : Fintype V] [inst_1 : LinearOrder α] (G : Wall V α)
+  (r : Finset α → (α → Prop) → α → ℝ) {L θ ν μ : ℝ},
+  (∀ (s : Finset α) (C : α → Prop), (∃ x ∈ s, C x) → Cert s C (r s C) L θ ν μ) →
+    0 ≤ L → 0 < θ → 0 ≤ μ → 2 * μ ≤ ν → ↑G.m ≤ 1 + L / θ * (↑G.omega - 1)
+@State.one_height_local : ∀ {α : Type} [inst : LinearOrder α] {K θ ν μ : ℝ} (s : State α) (C : α → Prop) (r : α → ℝ),
+  s.ok →
+    (∀ y ∈ s.live, NearCover s.live C y → 0 ≤ r y) →
+      0 ≤ μ →
+        ∀ x ∈ (s.step C r).live,
+          ν * r x - μ * (nv s.live x false r + nv s.live x true r) ≤ (K * if C x then 1 else 0) - θ →
+            (s.step C r).potential ν μ x - s.potential ν μ x ≤ (K * if C x then 1 else 0) - θ
+@Wall.tall : ∀ {V α : Type} [inst : LinearOrder α] (G : Wall V α) [inst_1 : Fintype V] (S : ℕ → Finset α),
+  S 1 = Finset.filter (G.covered 1) (Finset.image G.left Finset.univ) →
+    (∀ (h : ℕ), 1 ≤ h → h < G.m → ∀ x ∈ S h, NearCover (S h) (G.covered (h + 1)) x → x ∈ S (h + 1)) →
+      ∀ (h : ℕ), 1 ≤ h → ∀ (v : V), h ≤ G.col v → ∃ x ∈ S h, G.contains v x
+@Wall.runProcess_witness : ∀ {V α : Type} [inst : Fintype V] [inst_1 : LinearOrder α] (G : Wall V α) {q : ℝ},
+  0 < q →
+    q < 1 →
+      let last := runProcess q (Finset.image G.left Finset.univ) G.covered G.m;
+      ∃ x ∈ last.live,
+        (∀ y ∈ last.live, last.bank y ≤ last.bank x) ∧
+          G.covered 1 x ∧
+            G.load x G.m ≤ ↑G.omega ∧
+              0 ≤ last.potential (q + 1 / q) 1 x ∧
+                last.potential (q + 1 / q) 1 x ≤ (1 + 1 / q) * (G.load x G.m - 1) - (1 - q) * (↑G.m - 1)
+@Wall.load_le : ∀ {V α : Type} [inst : LinearOrder α] (G : Wall V α) [inst_1 : Fintype V] (x : α),
+  {h ∈ Finset.Icc 1 G.m | G.covered h x}.card ≤ G.omega
+@grundy_bound : ∀ {V α : Type} [inst : Fintype V] [inst_1 : LinearOrder α] (G : Wall V α),
+  ↑G.m ≤ 1 + (3 + 2 * √2) * (↑G.omega - 1)
+Checking RealRows.lean
+'TiltProbe.sym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltProbe.asym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltProbe.longer_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltProbe.seen_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltProbe.seen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TiltProbe.restricted_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FlatCharge.lean
+Checking ColorWitness.lean
+'FirstFit.GraphCheck.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphCheck.color_witness_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphCheck.color_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstFit.grundy_bound {V α : Type} [Fintype V] [LinearOrder α] (G : Wall V α) : ↑G.m ≤ 1 + (3 + 2 * √2) * (↑G.omega - 1)
+FirstFit.firstFit_bound {V α : Type} [Fintype V] [LinearOrder α] [Nonempty V] (G : Representation V α) (rank : V → ℕ)
+  (hr : Function.Injective rank) :
+  ↑(Finset.image (G.firstFit rank) Finset.univ).card ≤ 1 + (3 + 2 * √2) * (↑G.omega - 1)
+FirstFit.chiFF_bound {V α : Type} [Fintype V] [LinearOrder α] [Nonempty V] (G : Representation V α) :
+  ↑G.chiFF ≤ 1 + (3 + 2 * √2) * (↑G.omega - 1)
+FirstFit.performance_bound : sSup ratios ≤ 3 + 2 * √2 ∧ 3 + 2 * √2 < 5.83
+FirstFit.certificate_theorem {α V : Type} [LinearOrder α] [Fintype V] {L θ ν μ : ℝ} (G : Wall V α)
+  (h : PerHeightCertificate L θ ν μ) : ↑G.m ≤ 1 + L / θ * (↑G.omega - 1) ∧ 3 + 2 * √2 ≤ L / θ
+FirstFit.State.one_height_local {α : Type} [LinearOrder α] {K θ ν μ : ℝ} (s : State α) (C : α → Prop) (r : α → ℝ)
+  (hs : s.ok) (hsafe : ∀ y ∈ s.live, NearCover s.live C y → 0 ≤ r y) (hm : 0 ≤ μ) (x : α) (hx : x ∈ (s.step C r).live)
+  (he : ν * r x - μ * (nv s.live x false r + nv s.live x true r) ≤ (K * if C x then 1 else 0) - θ) :
+  (s.step C r).potential ν μ x - s.potential ν μ x ≤ (K * if C x then 1 else 0) - θ
+FirstFit.run_cert {α : Type} [LinearOrder α] {q : ℝ} (hq : 0 < q) (h1 : q < 1) (s : Finset α) (C : α → Prop) :
+  Cert s C (runRate q s C) (1 + 1 / q) (1 - q) (q + 1 / q) 1
+FirstFit.perHeightCertificate_barrier {L θ ν μ : ℝ} (h : PerHeightCertificate L θ ν μ) :
+  0 < μ ∧
+    2 * μ < ν ∧
+      (∃ q, 0 < q ∧ q < 1 ∧ q + 1 / q = ν / μ ∧ runK q ≤ L / θ) ∧
+        3 + 2 * √2 ≤ L / θ ∧ (L / θ = 3 + 2 * √2 → ν / μ = 2 * √2)
+FirstFit.perHeightCertificate_minimum :
+  (∀ (L θ ν μ : ℝ), PerHeightCertificate L θ ν μ → 3 + 2 * √2 ≤ L / θ) ∧
+    PerHeightCertificate (1 + 1 / qStar) (1 - qStar) (2 * √2) 1 ∧ (1 + 1 / qStar) / (1 - qStar) = 3 + 2 * √2
+FirstFit.asymmetricCertificate_barrier {L θ ν μL μR : ℝ} (h : AsymmetricCertificate L θ ν μL μR) :
+  0 < μL ∧
+    0 < μR ∧
+      0 < √(μL * μR) ∧
+        2 * √(μL * μR) < ν ∧
+          (∃ q, 0 < q ∧ q < 1 ∧ q + 1 / q = ν / √(μL * μR) ∧ 3 + 2 * √2 ≤ runK q ∧ runK q ≤ L / θ) ∧
+            3 + 2 * √2 ≤ L / θ ∧ (L / θ = 3 + 2 * √2 → ν / √(μL * μR) = 2 * √2)
+FirstFit.finiteRangeCertificate_direct {D : ℕ} {μ : ℕ → ℝ} {L θ ν : ℝ} (h : FiniteRangeCertificate D μ L θ ν) :
+  ∃ q, 0 < q ∧ q < 1 ∧ (1 + q ^ 2) * ∑ d ∈ Finset.range D, μ d * q ^ d = ν * q ∧ runK q ≤ L / θ
+FirstFit.finiteRangeCertificate_barrier {D : ℕ} {μ : ℕ → ℝ} {L θ ν : ℝ} (h : FiniteRangeCertificate D μ L θ ν) :
+  3 + 2 * √2 ≤ L / θ
+FirstFit.FiniteRange.average.{u_1} {ι : Type u_1} (Δ : Finset ι) (off : ι → ℤ) (m : ι → ℝ) {s : Finset ℤ} {w r : ℤ → ℝ}
+  {C : ℤ → Bool} {L θ ν : ℝ} (hw : ∀ i ∉ s, w i = 0) (hr : ∀ i ∉ s, r i = 0) (hn : ∀ i ∈ s, 0 ≤ w i)
+  (hc : ∀ i ∈ s, ν * r i - ∑ d ∈ Δ, m d * r (i + off d) ≤ (if C i = true then L else 0) - θ)
+  (hs : ∀ i ∈ s, 0 ≤ (ν * w i - ∑ d ∈ Δ, m d * w (i - off d)) * r i) :
+  θ * ∑ i ∈ s, w i ≤ L * ∑ i ∈ s, if C i = true then w i else 0
+'FirstFit.firstFit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.grundy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.performance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.certificate_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.perHeightCertificate_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.asymmetricCertificate_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.finiteRangeCertificate_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.FigureOne.predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstFit.GraphCheck.omega_eq {V : Type} {G : SimpleGraph V} [Fintype V] {R : Representation V ℝ}
+  (h : GraphCheck.Represents R G) : R.omega = G.cliqueNum
+FirstFit.GraphCheck.exists_unique {V : Type} {G : SimpleGraph V} [Fintype V] (hG : GraphCheck.IsIntervalGraph G)
+  (rank : V → ℕ) : ∃! c, GraphCheck.Follows G rank c
+FirstFit.GraphCheck.permutation_bound {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V]
+  (hG : GraphCheck.IsIntervalGraph G) {n : ℕ} (order : Fin n ≃ V) :
+  (∃! c, GraphCheck.Follows G (Fin.val ∘ ⇑order.symm) c) ∧
+    ∀ (c : V → ℕ),
+      GraphCheck.Follows G (Fin.val ∘ ⇑order.symm) c →
+        ↑(Finset.image c Finset.univ).card ≤ 1 + (3 + 2 * √2) * (↑G.cliqueNum - 1)
+FirstFit.GraphCheck.grundy_bound {V : Type} {G : SimpleGraph V} [Fintype V] [Nonempty V]
+  (hG : GraphCheck.IsIntervalGraph G) (c : V → ℕ) (hc : GraphCheck.Grundy G c) :
+  ↑(Finset.image c Finset.univ).card ≤ 1 + (3 + 2 * √2) * (↑G.cliqueNum - 1)
+FirstFit.GraphCheck.ratios_eq : GraphCheck.ratios = ratios
+FirstFit.GraphCheck.performance_bound : sSup GraphCheck.ratios ≤ 3 + 2 * √2 ∧ 3 + 2 * √2 < 5.83
+FirstFit.runRate_relabel {α : Type} [LinearOrder α] {β : Type} [LinearOrder β] {s : Finset α} {t : Finset β}
+  {C : α → Prop} {D : β → Prop} (f : α → β) (hmap : ∀ x ∈ s, f x ∈ t) (onto : ∀ y ∈ t, ∃ x ∈ s, f x = y)
+  (ord : ∀ x ∈ s, ∀ y ∈ s, f x < f y ↔ x < y) (mark : ∀ x ∈ s, C x ↔ D (f x)) (q : ℝ) {x : α} (hx : x ∈ s) :
+  runRate q s C x = runRate q t D (f x)
+FirstFit.Wall.trajectory_witness {V α : Type} [Fintype V] [LinearOrder α] (G : Wall V α)
+  (r : Finset α → (α → Prop) → α → ℝ) {L θ ν μ : ℝ}
+  (cert : ∀ (s : Finset α) (C : α → Prop), (∃ x ∈ s, C x) → Cert s C (r s C) L θ ν μ) (hm : 0 ≤ μ) (hn : 2 * μ ≤ ν) :
+  let s := process (Finset.image G.left Finset.univ) G.covered r;
+  ∃ x ∈ (s G.m).live,
+    (∀ y ∈ (s G.m).live, (s G.m).bank y ≤ (s G.m).bank x) ∧
+      G.covered 1 x ∧
+        G.load x G.m ≤ ↑G.omega ∧
+          0 ≤ (s G.m).potential ν μ x ∧ (s G.m).potential ν μ x ≤ L * (G.load x G.m - 1) - θ * (↑G.m - 1)
+FirstFit.Wall.runProcess_witness {V α : Type} [Fintype V] [LinearOrder α] (G : Wall V α) {q : ℝ} (hq : 0 < q)
+  (h1 : q < 1) :
+  let last := runProcess q (Finset.image G.left Finset.univ) G.covered G.m;
+  ∃ x ∈ last.live,
+    (∀ y ∈ last.live, last.bank y ≤ last.bank x) ∧
+      G.covered 1 x ∧
+        G.load x G.m ≤ ↑G.omega ∧
+          0 ≤ last.potential (q + 1 / q) 1 x ∧
+            last.potential (q + 1 / q) 1 x ≤ (1 + 1 / q) * (G.load x G.m - 1) - (1 - q) * (↑G.m - 1)
+FirstFit.firstFit_runProcess_bound {V α : Type} [Fintype V] [LinearOrder α] [Nonempty V] (G : Representation V α)
+  (rank : V → ℕ) (hr : Function.Injective rank) :
+  ↑(Finset.image (G.firstFit rank) Finset.univ).card ≤ 1 + (3 + 2 * √2) * (↑G.omega - 1)
+FirstFit.Words.symmetric_iff {L θ ν μ : ℝ} (ht : 0 < θ) (hl : 0 ≤ L) (hn : 0 ≤ ν) (hm : 0 ≤ μ) :
+  PerHeightCertificate L θ ν μ ↔ Words.HasRule (Words.nearest ν μ) L θ
+FirstFit.Words.asymmetric_iff {L θ ν μL μR : ℝ} (ht : 0 < θ) (hl : 0 ≤ L) (hn : 0 ≤ ν) (hL : 0 ≤ μL) (hR : 0 ≤ μR) :
+  AsymmetricCertificate L θ ν μL μR ↔ Words.HasRule (Words.directed ν μL μR) L θ
+FirstFit.Words.finite_iff {L θ ν : ℝ} {D : ℕ} {m : ℕ → ℝ} (hD : 0 < D) (ht : 0 < θ) (hl : 0 ≤ L) (hn : 0 ≤ ν)
+  (hm : ∀ d ∈ Finset.range D, 0 ≤ m d) : FiniteRangeCertificate D m L θ ν ↔ Words.HasRule (Words.longer ν D m) L θ
+FirstFit.SignTests.both_iff {L θ ν μ : ℝ} : SignTests.Test true true L θ ν μ ↔ PerHeightCertificate L θ ν μ
+FirstFit.SignTests.omit_safe : SignTests.Test false true 0 1 3 1 ∧ ¬SignTests.Test true true 0 1 3 1
+FirstFit.SignTests.omit_quiet : SignTests.Test true false 1 1 0 1 ∧ ¬SignTests.Test true true 1 1 0 1
+FirstFit.FiniteRange.stress_average {n : ℤ} {C : ℤ → Bool} {r w : ℤ → ℝ} {ν L θ : ℝ} {Δ : Finset ℤ} {m : ℤ → ℝ}
+  (hw0 : ∀ i ∉ Finset.Icc 1 n, w i = 0) (hr0 : ∀ i ∉ Finset.Icc 1 n, r i = 0) (hw : ∀ i ∈ Finset.Icc 1 n, 0 ≤ w i)
+  (hf : ∀ i ∈ Finset.Icc 1 n, ν * r i - ∑ d ∈ Δ, m d * r (i + d) ≤ (if C i = true then L else 0) - θ)
+  (hs :
+    ∀ i ∈ Finset.Icc 1 n,
+      C (i - 1) = true ∨ C i = true ∨ C (i + 1) = true → 0 ≤ r i ∧ 0 ≤ ν * w i - ∑ d ∈ Δ, m d * w (i - d))
+  (hq :
+    ∀ i ∈ Finset.Icc 1 n,
+      C (i - 1) = false → C i = false → C (i + 1) = false → r i ≤ 0 ∧ ν * w i - ∑ d ∈ Δ, m d * w (i - d) ≤ 0) :
+  θ * ∑ i ∈ Finset.Icc 1 n, w i ≤ L * ∑ i ∈ Finset.Icc 1 n, if C i = true then w i else 0
+FirstFit.FiniteRange.stress_uniform {D : ℕ} {μ : ℕ → ℝ} {L θ ν : ℝ} (h : FiniteRangeCertificate D μ L θ ν) :
+  ∃ q,
+    0 < q ∧
+      q < 1 ∧
+        (∀ (N : ℕ), 0 < N → 1 + (q + 1 / q) * (∑ i ∈ Finset.range (N + 1), q ^ i - ↑N * q ^ N) ≤ L / θ) ∧
+          Filter.Tendsto (fun N => 1 + (q + 1 / q) * (∑ i ∈ Finset.range (N + 1), q ^ i - ↑N * q ^ N)) Filter.atTop
+            (nhds ((1 + 1 / q) / (1 - q)))
+'FirstFit.GraphCheck.omega_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphCheck.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphCheck.permutation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphCheck.grundy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphCheck.ratios_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphCheck.performance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.runRate_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Wall.trajectory_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Wall.runProcess_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.firstFit_runProcess_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Words.symmetric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Words.asymmetric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.Words.finite_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.SignTests.both_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.SignTests.omit_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.SignTests.omit_quiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.FiniteRange.stress_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.FiniteRange.stress_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstFit.Words.minimum :
+  IsLeast {t | ∃ L θ ν μ, 0 < θ ∧ 0 ≤ L ∧ 0 ≤ ν ∧ 0 ≤ μ ∧ Words.HasRule (Words.nearest ν μ) L θ ∧ t = L / θ}
+    (3 + 2 * √2)
+FirstFit.GraphCheck.certificate_bound {V : Type} [Fintype V] {L θ ν μ : ℝ} [Nonempty V] {G : SimpleGraph V}
+  (hg : GraphCheck.IsIntervalGraph G) (c : V → ℕ) (hc : GraphCheck.Grundy G c) (ht : 0 < θ) (hl : 0 ≤ L) (hn : 0 ≤ ν)
+  (hm : 0 ≤ μ) (hr : Words.HasRule (Words.nearest ν μ) L θ) :
+  ↑(Finset.image c Finset.univ).card ≤ 1 + L / θ * (↑G.cliqueNum - 1) ∧ 3 + 2 * √2 ≤ L / θ
+FirstFit.GraphAttacks.crown_counterexample :
+  Function.Injective GraphAttacks.rank ∧
+    GraphCheck.Follows GraphAttacks.crown GraphAttacks.rank GraphAttacks.paint ∧
+      GraphAttacks.crown.cliqueNum = 2 ∧
+        (Finset.image GraphAttacks.paint Finset.univ).card = 7 ∧
+          1 + (3 + 2 * √2) * (↑GraphAttacks.crown.cliqueNum - 1) < ↑(Finset.image GraphAttacks.paint Finset.univ).card ∧
+            ¬GraphCheck.IsIntervalGraph GraphAttacks.crown
+FirstFit.GraphAttacks.empty_counterexample :
+  let G := ⊥;
+  let f := Fin.val;
+  GraphCheck.IsIntervalGraph G ∧
+    Function.Injective f ∧
+      GraphCheck.Follows G f f ∧ 1 + (3 + 2 * √2) * (↑G.cliqueNum - 1) < ↑(Finset.image f Finset.univ).card
+'FirstFit.Words.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphCheck.certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphAttacks.crown_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.GraphAttacks.empty_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstFit.Wall.trajectory_bound {V α : Type} [Fintype V] [LinearOrder α] (G : Wall V α)
+  (r : Finset α → (α → Prop) → α → ℝ) {L θ ν μ : ℝ}
+  (cert : ∀ (s : Finset α) (C : α → Prop), (∃ x ∈ s, C x) → Cert s C (r s C) L θ ν μ) (hL : 0 ≤ L) (ht : 0 < θ)
+  (hm : 0 ≤ μ) (hn : 2 * μ ≤ ν) : ↑G.m ≤ 1 + L / θ * (↑G.omega - 1)
+FirstFit.State.final_potential {α : Type} [LinearOrder α] {ν μ : ℝ} (s : State α) (hs : s.ok) (hm : 0 ≤ μ)
+  (hn : 2 * μ ≤ ν) (x : α) (hx : x ∈ s.live) (mx : ∀ y ∈ s.live, s.bank y ≤ s.bank x) :
+  0 ≤ (ν - 2 * μ) * s.bank x ∧ (ν - 2 * μ) * s.bank x ≤ s.potential ν μ x
+FirstFit.run_factor {q : ℝ} (hq : 0 < q) (x y : ℝ) :
+  (q + 1 / q) * (1 - x) * (1 - y) - (1 - x / q) * (1 - q * y) - (1 - q * x) * (1 - y / q) =
+    (q + 1 / q - 2) * (1 + x * y)
+FirstFit.half_credits {α : Type} [LinearOrder α] (P : Finset α) (C : ℕ → α → Prop) (h : ℕ) (hh : 1 ≤ h) (x : α)
+  (hx : x ∈ (runProcess (1 / 2) P C h).live) : ∃ k, (runProcess (1 / 2) P C h).bank x = ↑k
+FirstFit.FiniteRange.Tests.dominate {D : ℕ} {μ : ℕ → ℝ} {L θ ν : ℝ} (h : FiniteRange.Tests D μ L θ ν) :
+  2 * ∑ d ∈ Finset.range D, μ d ≤ ν
+FirstFit.FiniteRange.Tests.triangle_test {L θ ν : ℝ} {μ : ℕ → ℝ} (h : FiniteRange.Tests 1 μ L θ ν) (he : ν = 2 * μ 0)
+  (N : ℕ) : ↑N + 2 ≤ L / θ
+FirstFit.FiniteRange.paperEta_deriv (D : ℕ) (μ : ℕ → ℝ) :
+  HasDerivAt (FiniteRange.paperEta D μ) (2 * ∑ d ∈ Finset.range D, ↑d * μ d) 1
+FirstFit.FiniteRange.paper_parameter_sum {D : ℕ} {μ : ℕ → ℝ} {ν : ℝ} (hD : 0 < D) (hμ : ∀ d ∈ Finset.range D, 0 ≤ μ d)
+  (h0 : 0 < μ 0) (ht : 2 * ∑ d ∈ Finset.range D, μ d ≤ ν)
+  (hstrict : 2 * ∑ d ∈ Finset.range D, μ d < ν ∨ ∃ k ∈ Finset.range D, 1 ≤ k ∧ 0 < μ k) :
+  ∃ q, 0 < q ∧ q < 1 ∧ ∑ d ∈ Finset.range D, μ d * (q ^ (↑d - 1) + q ^ (d + 1)) = ν
+FirstFit.FiniteRange.Tests.weighted_bound {D : ℕ} {μ : ℕ → ℝ} {L θ ν : ℝ} (h : FiniteRange.Tests D μ L θ ν) :
+  ∃ q, 0 < q ∧ q < 1 ∧ (1 + q ^ 2) * ∑ d ∈ Finset.range D, μ d * q ^ d = ν * q ∧ runK q ≤ L / θ
+FirstFit.AsymmetricCertificate.tilted_coefficient {μL μR : ℝ} (hl : 0 < μL) (hr : 0 < μR) (ν : ℝ) (w : ℤ → ℝ) (i : ℤ) :
+  let ρ := √(μR / μL);
+  let μ := √(μL * μR);
+  let v := fun j => ρ ^ j * w j;
+  ν * v i - (μL * v (i + 1) + μR * v (i - 1)) = ρ ^ i * (ν * w i - μ * (w (i - 1) + w (i + 1)))
+FirstFit.DistanceWeights.term_le {α : Type} [LinearOrder α] {s t : Finset α} (ht : t ⊆ s) {μ : ℕ → ℝ} {c : α → ℝ}
+  (hn : ∀ (d : ℕ), 1 ≤ d → 0 ≤ μ d) (hm : AntitoneOn μ (Set.Ici 1)) (keep : ∀ y ∈ t, 0 ≤ c y)
+  (drop : ∀ y ∈ s, y ∉ t → c y < 0) (x : α) : x ∈ t → DistanceWeights.term t μ c x ≤ DistanceWeights.term s μ c x
+FirstFit.perHeightCertificate_recurrence {L θ ν μ : ℝ} (h : PerHeightCertificate L θ ν μ) :
+  0 < μ ∧
+    2 * μ < ν ∧
+      (∃ q, 0 < q ∧ q < 1 ∧ q + 1 / q = ν / μ ∧ runK q ≤ L / θ) ∧
+        3 + 2 * √2 ≤ L / θ ∧ (L / θ = 3 + 2 * √2 → ν / μ = 2 * √2)
+FirstFit.asymmetricCertificate_recurrence {L θ ν μL μR : ℝ} (h : AsymmetricCertificate L θ ν μL μR) :
+  0 < μL ∧
+    0 < μR ∧
+      0 < √(μL * μR) ∧
+        2 * √(μL * μR) < ν ∧
+          (∃ q, 0 < q ∧ q < 1 ∧ q + 1 / q = ν / √(μL * μR) ∧ 3 + 2 * √2 ≤ runK q ∧ runK q ≤ L / θ) ∧
+            3 + 2 * √2 ≤ L / θ ∧ (L / θ = 3 + 2 * √2 → ν / √(μL * μR) = 2 * √2)
+FirstFit.Spot.graph_of_fixed {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} {R : Words.Word → Words.Vector}
+  {L θ ν μ : ℝ} (hG : GraphCheck.IsIntervalGraph G) (c : V → ℕ) (hc : GraphCheck.Grundy G c) (hr : Spot.Fixed R L θ ν μ)
+  (ht : 0 < θ) (hl : 0 ≤ L) (hm : 0 ≤ μ) (hd : 2 * μ ≤ ν) :
+  ↑(Finset.image c Finset.univ).card ≤ 1 + L / θ * (↑G.cliqueNum - 1)
+FirstFit.Spot.graph_and_barrier {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} {R : Words.Word → Words.Vector}
+  {L θ ν μ : ℝ} (hG : GraphCheck.IsIntervalGraph G) (c : V → ℕ) (hc : GraphCheck.Grundy G c) (hr : Spot.Fixed R L θ ν μ)
+  (ht : 0 < θ) (hl : 0 ≤ L) (hn : 0 ≤ ν) (hm : 0 ≤ μ) :
+  ↑(Finset.image c Finset.univ).card ≤ 1 + L / θ * (↑G.cliqueNum - 1) ∧ 3 + 2 * √2 ≤ L / θ
+FirstFit.Spot.named_firstFit {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (hG : GraphCheck.IsIntervalGraph G)
+  {n : ℕ} (arrival : Fin n ≃ V) (c : V → ℕ) (hc : GraphCheck.Follows G (Fin.val ∘ ⇑arrival.symm) c) :
+  ↑(Finset.image c Finset.univ).card ≤ 1 + (3 + 2 * √2) * (↑G.cliqueNum - 1)
+FirstFit.Spot.run_trajectory_eq {α : Type} [LinearOrder α] (q : ℝ) (P : Finset α) (M : ℕ → α → Prop) (h : ℕ)
+  (hp : 1 ≤ h) :
+  let U := process P M (Spot.lift (Spot.wordRun q)) h;
+  let W := runProcess q P M h;
+  U.live = W.live ∧ ∀ x ∈ U.live, U.bank x = W.bank x
+FirstFit.Spot.all_final_maximizers {α V : Type} [LinearOrder α] [Fintype V] (G : Wall V α)
+  (r : Finset α → (α → Prop) → α → ℝ) {L θ ν μ : ℝ}
+  (cert : ∀ (s : Finset α) (C : α → Prop), (∃ x ∈ s, C x) → Cert s C (r s C) L θ ν μ) (hm : 0 ≤ μ) (hn : 2 * μ ≤ ν) :
+  let s := process (Finset.image G.left Finset.univ) G.covered r;
+  ∀ x ∈ (s G.m).live,
+    (∀ y ∈ (s G.m).live, (s G.m).bank y ≤ (s G.m).bank x) →
+      (∀ (h : ℕ), 1 ≤ h → h ≤ G.m → x ∈ (s h).live) ∧
+        G.covered 1 x ∧
+          G.load x G.m ≤ ↑G.omega ∧
+            (s 1).potential ν μ x = 0 ∧
+              0 ≤ (ν - 2 * μ) * (s G.m).bank x ∧
+                (ν - 2 * μ) * (s G.m).bank x ≤ (s G.m).potential ν μ x - (s 1).potential ν μ x ∧
+                  (s G.m).potential ν μ x - (s 1).potential ν μ x ≤ L * (G.load x G.m - 1) - θ * (↑G.m - 1)
+TiltProbe.restricted_iff (B : Words.Operator) (L θ : ℝ) : TiltProbe.restricted B L θ ↔ Words.HasRule B L θ
+TiltProbe.sym {L θ ν m : ℝ} (ht : 0 < θ) (hl : 0 ≤ L) (hn : 0 ≤ ν) (hm : 0 ≤ m)
+  (h : TiltProbe.restricted (Words.nearest ν m) L θ) :
+  0 < m ∧
+    2 * m < ν ∧
+      (∀ (q : ℝ), 0 < q → q < 1 → q + 1 / q = ν / m → (1 + 1 / q) / (1 - q) ≤ L / θ) ∧
+        3 + 2 * √2 ≤ L / θ ∧ (L / θ = 3 + 2 * √2 → ν / m = 2 * √2)
+TiltProbe.asym {L θ ν l r : ℝ} (ht : 0 < θ) (hl : 0 ≤ L) (hn : 0 ≤ ν) (hl' : 0 ≤ l) (hr' : 0 ≤ r)
+  (h : TiltProbe.restricted (Words.directed ν l r) L θ) :
+  0 < l ∧
+    0 < r ∧
+      0 < √(l * r) ∧
+        2 * √(l * r) < ν ∧
+          ∀ (q : ℝ),
+            0 < q →
+              q < 1 → q + 1 / q = ν / √(l * r) → 3 + 2 * √2 ≤ (1 + 1 / q) / (1 - q) ∧ (1 + 1 / q) / (1 - q) ≤ L / θ
+TiltProbe.longer_range {L θ ν : ℝ} {D : ℕ} {μ : ℕ → ℝ} (ht : 0 < θ) (hl : 0 ≤ L) (hn : 0 ≤ ν) (hD : 0 < D)
+  (hm : ∀ d ∈ Finset.range D, 0 ≤ μ d) (h : TiltProbe.restricted (Words.longer ν D μ) L θ) :
+  3 + 2 * √2 ≤ L / θ ∧
+    ∃ q,
+      0 < q ∧
+        q < 1 ∧
+          ∑ d ∈ Finset.range D, μ d * (q ^ (↑d - 1) + q ^ (d + 1)) = ν ∧
+            (∀ (N : ℕ), 0 < N → 1 + (q + 1 / q) * (∑ i ∈ Finset.range (N + 1), q ^ i - ↑N * q ^ N) ≤ L / θ) ∧
+              Filter.Tendsto (fun N => 1 + (q + 1 / q) * (∑ i ∈ Finset.range (N + 1), q ^ i - ↑N * q ^ N)) Filter.atTop
+                (nhds ((1 + 1 / q) / (1 - q)))
+RefGraphs.permutation_max {V : Type} [Fintype V] {G : SimpleGraph V} (hg : GraphCheck.IsIntervalGraph G) :
+  IsGreatest {n | ∃ p c, GraphCheck.Follows G (Fin.val ∘ ⇑p.symm) c ∧ (Finset.image c Finset.univ).card = n}
+    (GraphCheck.chiFF G)
+RefGraphs.graph_max {V : Type} [Fintype V] {G : SimpleGraph V} (hg : GraphCheck.IsIntervalGraph G) :
+  IsGreatest {n | ∃ c, GraphCheck.Grundy G c ∧ (Finset.image c Finset.univ).card = n} (GraphCheck.chiFF G)
+RefGraphs.depth_original {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (I : V → Set ℝ)
+  (hn : ∀ (v : V), (I v).Nonempty) (ho : ∀ (v : V), (I v).OrdConnected)
+  (ha : ∀ (v w : V), v ≠ w → (G.Adj v w ↔ (I v ∩ I w).Nonempty)) :
+  IsGreatest {n | ∃ x, {v | x ∈ I v}.card = n} G.cliqueNum
+FirstFit.GraphCheck.color_witness {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (I : V → Set ℝ)
+  (hn : ∀ (v : V), (I v).Nonempty) (ho : ∀ (v : V), (I v).OrdConnected)
+  (he : ∀ (v w : V), v ≠ w → (G.Adj v w ↔ (I v ∩ I w).Nonempty)) (c : V → ℕ) (hc : GraphCheck.Grundy G c) :
+  ∃ x, 1 + (↑(Finset.image c Finset.univ).card - 1) / (3 + 2 * √2) ≤ ↑(Finset.image c {v | x ∈ I v}).card
+FirstFit.GraphCheck.approximation {V : Type} [Fintype V] [Nonempty V] {G : SimpleGraph V} (c : V → ℕ)
+  (hG : GraphCheck.IsIntervalGraph G) {rank : V → ℕ} (hr : Function.Injective rank) (hc : GraphCheck.Follows G rank c) :
+  GraphCheck.Grundy G c ∧
+    G.cliqueNum ≤ (Finset.image c Finset.univ).card ∧
+      (Finset.image c Finset.univ).card ≤ GraphCheck.chiFF G ∧ ↑(GraphCheck.chiFF G) < (3 + 2 * √2) * ↑G.cliqueNum
+FirstFit.FlatCharge.flat_tests (L t : ℝ) : (FlatCharge.test L t 3 ↔ t ≤ 1 / 2) ∧ (FlatCharge.test L t 5 ↔ 1 ≤ t)
+FirstFit.FlatCharge.no_flat_charge (L t : ℝ) : ¬∀ (i : ℤ), 1 ≤ i → i ≤ ↑FlatCharge.row.length → FlatCharge.test L t i
+FirstFit.FlatCharge.run_drops :
+  let r := fun i =>
+    if 1 ≤ i ∧ i ≤ ↑FlatCharge.row.length then runRate (1 / 2) (FigureOne.state 3).live (FigureOne.C 4) i.toNat else 0;
+  FlatCharge.drop r 3 = 17 / 32 ∧ FlatCharge.drop r 5 = 33 / 64
+FirstFit.FlatCharge.geometric_identity {q : ℝ} (hq : q ≠ 0) (j : ℕ) : (q + 1 / q) * q ^ (j + 1) = q ^ j + q ^ (j + 2)
+'FirstFit.FlatCharge.no_flat_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.FlatCharge.run_drops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstFit.FlatCharge.geometric_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 45 project modules, 985 safe declarations (768 theorem declarations including generated ones).
+Axioms used across the project: [propext, Quot.sound, Classical.choice]
+Trace passed for FirstFit.firstFit_bound. Required [FirstFit.Wall.trajectory_bound,
+ FirstFit.Wall.trajectory_witness,
+ FirstFit.Wall.load_le,
+ FirstFit.State.final_potential,
+ FirstFit.State.one_height_local,
+ FirstFit.State.neighbor_gain,
+ FirstFit.Wall.close_pair,
+ FirstFit.Wall.tall,
+ FirstFit.run_cert,
+ FirstFit.run_supported_lt,
+ FirstFit.run_quiet_eq,
+ FirstFit.run_factor,
+ FirstFit.runK_star]. Excluded [FirstFit.Wall.prefix_bound,
+ FirstFit.Wall.stage,
+ FirstFit.Wall.selectRate,
+ FirstFit.perHeightCertificate_barrier,
+ FirstFit.FiniteRange.Tests.weighted_bound,
+ FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.GraphCheck.permutation_bound. Required [FirstFit.Wall.trajectory_bound,
+ FirstFit.Wall.trajectory_witness,
+ FirstFit.Wall.load_le,
+ FirstFit.State.final_potential,
+ FirstFit.State.one_height_local,
+ FirstFit.State.neighbor_gain,
+ FirstFit.Wall.close_pair,
+ FirstFit.Wall.tall,
+ FirstFit.run_cert,
+ FirstFit.run_supported_lt,
+ FirstFit.run_quiet_eq,
+ FirstFit.run_factor,
+ FirstFit.runK_star]. Excluded [FirstFit.Wall.prefix_bound,
+ FirstFit.Wall.stage,
+ FirstFit.Wall.selectRate,
+ FirstFit.perHeightCertificate_barrier,
+ FirstFit.FiniteRange.Tests.weighted_bound,
+ FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.performance_bound. Required [FirstFit.Wall.trajectory_bound,
+ FirstFit.Wall.trajectory_witness,
+ FirstFit.Wall.load_le,
+ FirstFit.State.final_potential,
+ FirstFit.State.one_height_local,
+ FirstFit.State.neighbor_gain,
+ FirstFit.Wall.close_pair,
+ FirstFit.Wall.tall,
+ FirstFit.run_cert,
+ FirstFit.run_supported_lt,
+ FirstFit.run_quiet_eq,
+ FirstFit.run_factor,
+ FirstFit.runK_star]. Excluded [FirstFit.Wall.prefix_bound,
+ FirstFit.Wall.stage,
+ FirstFit.Wall.selectRate,
+ FirstFit.perHeightCertificate_barrier,
+ FirstFit.FiniteRange.Tests.weighted_bound,
+ FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.perHeightCertificate_barrier. Required [FirstFit.FiniteRange.average,
+ FirstFit.FiniteRange.Tests.dominate,
+ FirstFit.FiniteRange.Tests.tent_estimate,
+ FirstFit.FiniteRange.Tests.triangle_test,
+ FirstFit.FiniteRange.triangle_coefficient,
+ FirstFit.FiniteRange.triangle_sum,
+ FirstFit.FiniteRange.paper_parameter_sum,
+ FirstFit.FiniteRange.paperEta_eq,
+ FirstFit.FiniteRange.paper_parameter,
+ FirstFit.FiniteRange.paperEta_zero,
+ FirstFit.FiniteRange.paperEta_deriv,
+ FirstFit.FiniteRange.geometric_test,
+ FirstFit.FiniteRange.shape_pair,
+ FirstFit.FiniteRange.exact_weight_sum,
+ FirstFit.FiniteRange.exact_weight_limit_runK,
+ FirstFit.runK_lower,
+ FirstFit.finiteRangeCertificate_one_iff,
+ FirstFit.FiniteRange.mu_pos]. Excluded [FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.finiteRangeCertificate_barrier. Required [FirstFit.FiniteRange.average,
+ FirstFit.FiniteRange.Tests.dominate,
+ FirstFit.FiniteRange.Tests.tent_estimate,
+ FirstFit.FiniteRange.Tests.triangle_test,
+ FirstFit.FiniteRange.triangle_coefficient,
+ FirstFit.FiniteRange.triangle_sum,
+ FirstFit.FiniteRange.paper_parameter_sum,
+ FirstFit.FiniteRange.paperEta_eq,
+ FirstFit.FiniteRange.paper_parameter,
+ FirstFit.FiniteRange.paperEta_zero,
+ FirstFit.FiniteRange.paperEta_deriv,
+ FirstFit.FiniteRange.geometric_test,
+ FirstFit.FiniteRange.shape_pair,
+ FirstFit.FiniteRange.exact_weight_sum,
+ FirstFit.FiniteRange.exact_weight_limit_runK,
+ FirstFit.runK_lower,
+ FirstFit.FiniteRange.mu_pos]. Excluded [FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.asymmetricCertificate_barrier. Required [FirstFit.FiniteRange.average,
+ FirstFit.FiniteRange.Tests.dominate,
+ FirstFit.FiniteRange.Tests.tent_estimate,
+ FirstFit.FiniteRange.Tests.triangle_test,
+ FirstFit.FiniteRange.triangle_coefficient,
+ FirstFit.FiniteRange.triangle_sum,
+ FirstFit.FiniteRange.paper_parameter_sum,
+ FirstFit.FiniteRange.paperEta_eq,
+ FirstFit.FiniteRange.paper_parameter,
+ FirstFit.FiniteRange.paperEta_zero,
+ FirstFit.FiniteRange.paperEta_deriv,
+ FirstFit.FiniteRange.geometric_test,
+ FirstFit.FiniteRange.shape_pair,
+ FirstFit.FiniteRange.exact_weight_sum,
+ FirstFit.FiniteRange.exact_weight_limit_runK,
+ FirstFit.runK_lower,
+ FirstFit.AsymmetricCertificate.tilted_coefficient,
+ FirstFit.AsymmetricCertificate.tilt_sum,
+ FirstFit.AsymmetricCertificate.weights_pos]. Excluded [FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.certificate_theorem. Required [FirstFit.FiniteRange.average,
+ FirstFit.FiniteRange.Tests.dominate,
+ FirstFit.FiniteRange.Tests.tent_estimate,
+ FirstFit.FiniteRange.Tests.triangle_test,
+ FirstFit.FiniteRange.triangle_coefficient,
+ FirstFit.FiniteRange.triangle_sum,
+ FirstFit.FiniteRange.paper_parameter_sum,
+ FirstFit.FiniteRange.paperEta_eq,
+ FirstFit.FiniteRange.paper_parameter,
+ FirstFit.FiniteRange.paperEta_zero,
+ FirstFit.FiniteRange.paperEta_deriv,
+ FirstFit.FiniteRange.geometric_test,
+ FirstFit.FiniteRange.shape_pair,
+ FirstFit.FiniteRange.exact_weight_sum,
+ FirstFit.FiniteRange.exact_weight_limit_runK,
+ FirstFit.runK_lower,
+ FirstFit.Wall.trajectory_bound,
+ FirstFit.PerHeightCertificate.admits]. Excluded [FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.Words.minimum. Required [FirstFit.FiniteRange.average,
+ FirstFit.FiniteRange.Tests.dominate,
+ FirstFit.FiniteRange.Tests.tent_estimate,
+ FirstFit.FiniteRange.Tests.triangle_test,
+ FirstFit.FiniteRange.triangle_coefficient,
+ FirstFit.FiniteRange.triangle_sum,
+ FirstFit.FiniteRange.paper_parameter_sum,
+ FirstFit.FiniteRange.paperEta_eq,
+ FirstFit.FiniteRange.paper_parameter,
+ FirstFit.FiniteRange.paperEta_zero,
+ FirstFit.FiniteRange.paperEta_deriv,
+ FirstFit.FiniteRange.geometric_test,
+ FirstFit.FiniteRange.shape_pair,
+ FirstFit.FiniteRange.exact_weight_sum,
+ FirstFit.FiniteRange.exact_weight_limit_runK,
+ FirstFit.runK_lower,
+ FirstFit.Words.symmetric_iff,
+ FirstFit.run_perHeightCertificate]. Excluded [FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.perHeightCertificate_recurrence. Required [FirstFit.centered_barrier]. Excluded [FirstFit.FiniteRange.Tests.weighted_bound].
+Trace passed for FirstFit.Spot.graph_of_fixed. Required [FirstFit.Spot.word_bound,
+ FirstFit.Spot.lift_cert,
+ FirstFit.Spot.lift,
+ FirstFit.Wall.trajectory_bound,
+ FirstFit.Wall.trajectory_witness,
+ FirstFit.State.one_height_local,
+ FirstFit.Wall.tall,
+ FirstFit.Wall.load_le,
+ FirstFit.GraphCheck.omega_eq,
+ FirstFit.closed_subintervals]. Excluded [FirstFit.GraphCheck.grundy_bound,
+ FirstFit.grundy_bound,
+ FirstFit.GraphCheck.certificate_bound,
+ FirstFit.Words.minimum,
+ FirstFit.Wall.selectRate,
+ FirstFit.PerHeightCertificate.admits,
+ FirstFit.Wall.prefix_bound,
+ FirstFit.Wall.stage,
+ FirstFit.Wall.selectRate,
+ FirstFit.perHeightCertificate_barrier,
+ FirstFit.FiniteRange.Tests.weighted_bound,
+ FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.Spot.graph_and_barrier. Required [FirstFit.Spot.word_bound,
+ FirstFit.Spot.lift_cert,
+ FirstFit.Spot.lift,
+ FirstFit.Wall.trajectory_bound,
+ FirstFit.Wall.trajectory_witness,
+ FirstFit.State.one_height_local,
+ FirstFit.Wall.tall,
+ FirstFit.Wall.load_le,
+ FirstFit.GraphCheck.omega_eq,
+ FirstFit.closed_subintervals,
+ FirstFit.FiniteRange.average,
+ FirstFit.FiniteRange.Tests.dominate,
+ FirstFit.FiniteRange.Tests.tent_estimate,
+ FirstFit.FiniteRange.Tests.triangle_test,
+ FirstFit.FiniteRange.triangle_coefficient,
+ FirstFit.FiniteRange.triangle_sum,
+ FirstFit.FiniteRange.paper_parameter_sum,
+ FirstFit.FiniteRange.paperEta_eq,
+ FirstFit.FiniteRange.paper_parameter,
+ FirstFit.FiniteRange.paperEta_zero,
+ FirstFit.FiniteRange.paperEta_deriv,
+ FirstFit.FiniteRange.geometric_test,
+ FirstFit.FiniteRange.shape_pair,
+ FirstFit.FiniteRange.exact_weight_sum,
+ FirstFit.FiniteRange.exact_weight_limit_runK,
+ FirstFit.runK_lower]. Excluded [FirstFit.GraphCheck.grundy_bound,
+ FirstFit.grundy_bound,
+ FirstFit.GraphCheck.certificate_bound,
+ FirstFit.Words.minimum,
+ FirstFit.Wall.selectRate,
+ FirstFit.PerHeightCertificate.admits,
+ FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.Spot.named_firstFit. Required [FirstFit.Spot.word_bound,
+ FirstFit.Spot.lift_cert,
+ FirstFit.Spot.lift,
+ FirstFit.Wall.trajectory_bound,
+ FirstFit.Wall.trajectory_witness,
+ FirstFit.State.one_height_local,
+ FirstFit.Wall.tall,
+ FirstFit.Wall.load_le,
+ FirstFit.GraphCheck.omega_eq,
+ FirstFit.closed_subintervals,
+ FirstFit.Wall.trajectory_bound,
+ FirstFit.Wall.trajectory_witness,
+ FirstFit.Wall.load_le,
+ FirstFit.State.final_potential,
+ FirstFit.State.one_height_local,
+ FirstFit.State.neighbor_gain,
+ FirstFit.Wall.close_pair,
+ FirstFit.Wall.tall,
+ FirstFit.run_cert,
+ FirstFit.run_supported_lt,
+ FirstFit.run_quiet_eq,
+ FirstFit.run_factor,
+ FirstFit.runK_star,
+ FirstFit.Spot.wordRun_all,
+ FirstFit.Spot.wordRun_fixed,
+ FirstFit.GraphCheck.follows_grundy]. Excluded [FirstFit.GraphCheck.grundy_bound,
+ FirstFit.grundy_bound,
+ FirstFit.GraphCheck.certificate_bound,
+ FirstFit.Words.minimum,
+ FirstFit.Wall.selectRate,
+ FirstFit.PerHeightCertificate.admits,
+ FirstFit.Wall.prefix_bound,
+ FirstFit.Wall.stage,
+ FirstFit.Wall.selectRate,
+ FirstFit.perHeightCertificate_barrier,
+ FirstFit.FiniteRange.Tests.weighted_bound,
+ FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.Spot.run_trajectory_eq. Required [FirstFit.runRate_relabel,
+ FirstFit.Spot.lift_wordRun]. Excluded [FirstFit.GraphCheck.grundy_bound,
+ FirstFit.grundy_bound,
+ FirstFit.GraphCheck.certificate_bound,
+ FirstFit.Words.minimum,
+ FirstFit.Wall.selectRate,
+ FirstFit.PerHeightCertificate.admits,
+ FirstFit.Wall.prefix_bound,
+ FirstFit.Wall.stage,
+ FirstFit.Wall.selectRate,
+ FirstFit.perHeightCertificate_barrier,
+ FirstFit.FiniteRange.Tests.weighted_bound,
+ FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for TiltProbe.restricted_iff. Required [TiltProbe.seen,
+ TiltProbe.seen_only,
+ FirstFit.realize_row]. Excluded [FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for TiltProbe.sym. Required [FirstFit.FiniteRange.average,
+ FirstFit.FiniteRange.Tests.dominate,
+ FirstFit.FiniteRange.Tests.tent_estimate,
+ FirstFit.FiniteRange.Tests.triangle_test,
+ FirstFit.FiniteRange.triangle_coefficient,
+ FirstFit.FiniteRange.triangle_sum,
+ FirstFit.FiniteRange.paper_parameter_sum,
+ FirstFit.FiniteRange.paperEta_eq,
+ FirstFit.FiniteRange.paper_parameter,
+ FirstFit.FiniteRange.paperEta_zero,
+ FirstFit.FiniteRange.paperEta_deriv,
+ FirstFit.FiniteRange.geometric_test,
+ FirstFit.FiniteRange.shape_pair,
+ FirstFit.FiniteRange.exact_weight_sum,
+ FirstFit.FiniteRange.exact_weight_limit_runK,
+ FirstFit.runK_lower,
+ TiltProbe.seen]. Excluded [FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for TiltProbe.asym. Required [FirstFit.FiniteRange.average,
+ FirstFit.FiniteRange.Tests.dominate,
+ FirstFit.FiniteRange.Tests.tent_estimate,
+ FirstFit.FiniteRange.Tests.triangle_test,
+ FirstFit.FiniteRange.triangle_coefficient,
+ FirstFit.FiniteRange.triangle_sum,
+ FirstFit.FiniteRange.paper_parameter_sum,
+ FirstFit.FiniteRange.paperEta_eq,
+ FirstFit.FiniteRange.paper_parameter,
+ FirstFit.FiniteRange.paperEta_zero,
+ FirstFit.FiniteRange.paperEta_deriv,
+ FirstFit.FiniteRange.geometric_test,
+ FirstFit.FiniteRange.shape_pair,
+ FirstFit.FiniteRange.exact_weight_sum,
+ FirstFit.FiniteRange.exact_weight_limit_runK,
+ FirstFit.runK_lower,
+ TiltProbe.seen,
+ FirstFit.AsymmetricCertificate.tilt_sum]. Excluded [FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for TiltProbe.longer_range. Required [FirstFit.FiniteRange.average,
+ FirstFit.FiniteRange.Tests.dominate,
+ FirstFit.FiniteRange.Tests.tent_estimate,
+ FirstFit.FiniteRange.Tests.triangle_test,
+ FirstFit.FiniteRange.triangle_coefficient,
+ FirstFit.FiniteRange.triangle_sum,
+ FirstFit.FiniteRange.paper_parameter_sum,
+ FirstFit.FiniteRange.paperEta_eq,
+ FirstFit.FiniteRange.paper_parameter,
+ FirstFit.FiniteRange.paperEta_zero,
+ FirstFit.FiniteRange.paperEta_deriv,
+ FirstFit.FiniteRange.geometric_test,
+ FirstFit.FiniteRange.shape_pair,
+ FirstFit.FiniteRange.exact_weight_sum,
+ FirstFit.FiniteRange.exact_weight_limit_runK,
+ FirstFit.runK_lower,
+ TiltProbe.seen]. Excluded [FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.GraphCheck.color_witness. Required [FirstFit.Wall.runProcess_witness,
+ FirstFit.Wall.trajectory_witness,
+ FirstFit.closed_subintervals,
+ FirstFit.run_cert,
+ FirstFit.runK_star]. Excluded [FirstFit.GraphCheck.grundy_bound,
+ FirstFit.grundy_bound,
+ FirstFit.GraphCheck.certificate_bound,
+ FirstFit.Words.minimum,
+ FirstFit.Wall.selectRate,
+ FirstFit.PerHeightCertificate.admits,
+ FirstFit.Wall.prefix_bound,
+ FirstFit.Wall.stage,
+ FirstFit.Wall.selectRate,
+ FirstFit.perHeightCertificate_barrier,
+ FirstFit.FiniteRange.Tests.weighted_bound,
+ FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Trace passed for FirstFit.FlatCharge.no_flat_charge. Required [FirstFit.FlatCharge.flat_drops,
+ FirstFit.FlatCharge.flat_tests]. Excluded [].
+Trace passed for FirstFit.FlatCharge.run_drops. Required [FirstFit.FigureOne.at_three,
+ FirstFit.FigureOne.payments]. Excluded [].
+Trace passed for FirstFit.GraphCheck.approximation. Required [FirstFit.Representation.omega_le_color_count,
+ FirstFit.Representation.firstFit_le_chiFF,
+ FirstFit.GraphCheck.follows_grundy,
+ FirstFit.ratio_strict]. Excluded [FirstFit.Wall.prefix_bound,
+ FirstFit.Wall.stage,
+ FirstFit.Wall.selectRate,
+ FirstFit.perHeightCertificate_barrier,
+ FirstFit.FiniteRange.Tests.weighted_bound,
+ FirstFit.centered_barrier,
+ FirstFit.PerHeightCertificate.sharp_inequality,
+ FirstFit.PerHeightCertificate.centered,
+ FirstFit.AsymmetricCertificate.centered].
+Skipped compiler-generated recursion stub FirstFit.Wall.stage._unsafe_rec
+Skipped compiler-generated recursion stub FirstFit.process._unsafe_rec
+Kernel replay passed for 983 safe, nonpartial declarations including all 768 theorem declarations from 45 project modules.
